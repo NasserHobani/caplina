@@ -1,0 +1,13 @@
+{# Story Aliaa store features row. component.items[] : title, subtitle #}
+{% if component.items|length %}
+<section component-id="{{ componentId }}" data-testid="store-home-sa-features" class="sa-features">
+  <div class="container sa-features__grid">
+    {% for item in component.items %}
+      <div class="sa-features__item">
+        <span class="sa-features__title">{{ item.title }}</span>
+        {% if item.subtitle %}<span class="sa-features__sub">{{ item.subtitle }}</span>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

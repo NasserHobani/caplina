@@ -1,0 +1,31 @@
+{#
+Story Aliaa bento categories. First tile is large, second is wide, the rest are small.
+| component.eyebrow, component.title
+| component.tiles[] : image, title, subtitle, url
+#}
+<section component-id="{{ componentId }}" data-testid="store-home-sa-categories" class="sa-section container">
+  <div class="sa-section__head">
+    <div>
+      {% if component.eyebrow %}<span class="sa-eyebrow">{{ component.eyebrow }}</span>{% endif %}
+      {% if component.title %}<h2 class="sa-section__title">{{ component.title }}</h2>{% endif %}
+    </div>
+  </div>
+  <div class="sa-bento sa-bento--{{ component.tiles|length }}">
+    {% for tile in component.tiles %}
+      <a href="{{ tile.url ?: '#' }}" class="sa-bento__tile sa-bento__tile--{{ loop.index }}">
+        {% if tile.image %}<img src="{{ tile.image }}" alt="{{ tile.title|e('html_attr') }}" loading="lazy" class="sa-bento__img">{% endif %}
+        {% if loop.first %}
+          <span class="sa-bento__card">
+            <span>
+              <span class="sa-bento__title">{{ tile.title }}</span>
+              {% if tile.subtitle %}<span class="sa-bento__sub">{{ tile.subtitle }}</span>{% endif %}
+            </span>
+            <span class="sa-arrow" aria-hidden="true"><i class="sicon-arrow-left rtl:block ltr:hidden"></i><i class="sicon-arrow-right ltr:block rtl:hidden"></i></span>
+          </span>
+        {% else %}
+          <span class="sa-bento__chip">{{ tile.title }}</span>
+        {% endif %}
+      </a>
+    {% endfor %}
+  </div>
+</section>

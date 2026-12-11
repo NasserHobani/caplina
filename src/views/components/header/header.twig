@@ -1,0 +1,75 @@
+{#
+| Variable         | Type    | Description                     |
+|------------------|---------|---------------------------------|
+| cart             | object  |                                 |
+| cart.items_count | int     |                                 |
+| cart.total       | string  | Formatted total ex: "١٠٠ ر.س"   |
+
+Story Aliaa header: a dark band holding a rounded "pill" navigation bar.
+Keeps the ids/classes the theme JS relies on (#mainnav, .inner, a[href='#mobile-menu']).
+#}
+{% set announcement = theme.settings.get('sa_announcement') %}
+<header data-testid="store-header" class="store-header sa-header">
+
+  {% if announcement %}
+    <div class="sa-announcement">{{ announcement }}</div>
+  {% endif %}
+
+  <div class="lg:hidden">
+    <salla-bullet-delivery-tag></salla-bullet-delivery-tag>
+  </div>
+
+  <div id="mainnav" class="main-nav-container sa-header__band">
+    <div class="inner w-full">
+      <div class="container">
+        <div class="sa-pill">
+
+          {# Right side (RTL): mobile toggle + main menu #}
+          <div class="sa-pill__start">
+            <a data-testid="store-header-mobile-toggle" class="lg:hidden mburger mburger--collapse sa-icon-btn" href="#mobile-menu" aria-label="Open-menu">
+              <i class="sicon-menu"></i>
+            </a>
+            <custom-main-menu class="sa-pill__menu"></custom-main-menu>
+          </div>
+
+          {# Center: logo #}
+          <a data-testid="store-header-logo" class="navbar-brand sa-logo" href="{{ store.url }}">
+            {% if theme.settings.get('sa_use_wordmark', true) %}
+              {% include 'pages.partials.sa-logo' with { size: 'md' } %}
+            {% else %}
+              <img fetchpriority="high" loading="eager" src="{{ store.logo|cdn(175) }}" alt="{{ store.name }} logo">
+            {% endif %}
+            {% if is_page('index') %}
+              <h1 class="sr-only">{{ store.name }}</h1>
+            {% else %}
+              <h2 class="sr-only">{{ store.name }}</h2>
+            {% endif %}
+          </a>
+
+          {# Left side (RTL): search, localization, account, cart #}
+          <div class="sa-pill__end">
+            <button type="button" class="sa-icon-btn" aria-label="{{ trans('common.elements.search') }}" onclick="salla.event.dispatch('search::open')">
+              <i class="sicon-search"></i>
+            </button>
+            {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
+              <salla-localization-modal data-testid="store-header-localization" show-trigger class="hidden lg:block"></salla-localization-modal>
+            {% endif %}
+            <salla-user-menu data-testid="store-header-user-menu" class="sa-user" avatar-only show-header show-trigger></salla-user-menu>
+            <salla-cart-summary data-testid="store-header-cart" class="sa-cart">
+              <i slot="icon" class="header-btn__icon icon sicon-shopping-bag"></i>
+            </salla-cart-summary>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if store.scope %}
+    <div class="container sa-scope">
+      <button class="btn--rounded-gray" onclick="salla.event.dispatch('scopes::open', {'mode': 'default'})">
+        <i class="sicon-location rtl:ml-1 ltr:mr-1"></i> {{ store.scope.name }}
+      </button>
+    </div>
+  {% endif %}
+</header>
